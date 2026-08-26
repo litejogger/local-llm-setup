@@ -1,0 +1,6 @@
+# Per-instance runtime state — never committed.
+.local_llm_env
+*.log
+venvs/
+hf_cache/
+__pycache__/

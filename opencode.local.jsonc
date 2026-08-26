@@ -1,0 +1,28 @@
+// Merge into ~/.config/opencode/opencode.jsonc on the workstation.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "qwen-local/qwen35-27b-awq",
+  "small_model": "qwen-local/qwen35-27b-awq",
+  "provider": {
+    "qwen-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen3.5-27B AWQ local via vLLM",
+      "options": {
+        "baseURL": "http://127.0.0.1:8000/v1",
+        "apiKey": "{env:LOCAL_LLM_API_KEY}",
+        "timeout": 600000,
+        "chunkTimeout": 120000
+      },
+      "models": {
+        "qwen35-27b-awq": {
+          "name": "Qwen3.5-27B AWQ (local A40)",
+          "reasoning": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}

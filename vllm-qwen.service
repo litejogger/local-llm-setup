@@ -1,0 +1,27 @@
+[Unit]
+Description=vLLM server for Qwen3.5-27B AWQ (OpenCode backend)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_GPU_HOST_USER
+Environment=HF_HOME=/srv/huggingface
+EnvironmentFile=-/etc/default/vllm-qwen
+ExecStart=/home/YOUR_GPU_HOST_USER/venvs/qwen-opencode/bin/vllm serve cyankiwi/Qwen3.5-27B-AWQ-4bit \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --served-model-name qwen35-27b-awq \
+  --max-model-len 32768 \
+  --gpu-memory-utilization 0.90 \
+  --reasoning-parser qwen3 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
+  --api-key ${LOCAL_LLM_API_KEY}
+Restart=on-failure
+RestartSec=30
+# Weights load takes minutes; allow slow startup
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target
