@@ -3,8 +3,8 @@
 Deployment bundle for serving a Qwen3.5-27B AWQ 4-bit model with vLLM on
 short-term GPU instances (A40 48 GB), together with an OpenCode harness
 installed on the same instance. Instances are ephemeral (<12 days): everything
-is rebuilt from scratch via `bootstrap.sh` each time. Companion to
-`../../notes/local_llm_implementation.md`.
+is rebuilt from scratch via `bootstrap.sh` each time. Design rationale lives in
+`docs/local_llm_implementation.md`.
 
 ## Ephemeral-instance quickstart
 
@@ -17,9 +17,14 @@ ssh user@gpu-host
 On the instance:
 
 ```bash
+sudo apt-get update -y && sudo apt-get install -y git   # if the image lacks git
 git clone https://github.com/litejogger/local-llm-setup.git
-local-llm-setup/bootstrap.sh all
+cd local-llm-setup
+./bootstrap.sh all
 ```
+
+Requires: Ubuntu/Debian with `sudo`, an NVIDIA driver (`nvidia-smi` must work),
+and at least 80 GB free disk for the weights and venv.
 
 The repo is public and holds no secrets, so the instance needs no credentials --
 no `ssh -A`, no deploy key. Nothing on a rented box can reach your other repos.
